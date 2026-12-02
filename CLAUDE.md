@@ -1,7 +1,8 @@
-# Правила для Claude
+# Rules for Claude
 
-Этот репозиторий — только инструменты сборки. Код проекта и все рабочие правила лежат в `nbt-next-carplay/CLAUDE.md`, читать их оттуда.
+Owner: Alisher. Talk to him in Russian. Documents and commit messages are in English.
 
-- Ничего не добавлять в `sdk/` и не удалять оттуда без проверки: после любого изменения пересобрать демон, плагин и `clu_test` из `nbt-next-carplay` и убедиться, что они собираются.
-- Репозиторий должен оставаться приватным: внутри QNX SDK и библиотеки с головы.
-- Изменения только через ветку и пул-реквест.
+- Plan first, then wait for "ок". Do exactly what was asked. Keep answers short.
+- This repository must stay private: it contains the QNX SDK and head unit libraries.
+- After any change in `sdk/`, `ffmpeg/`, `wal/` or `bin/`, rebuild every project that uses this toolchain and check that the builds still succeed.
+- Changes go through a branch and a pull request. Never push to `main`.
