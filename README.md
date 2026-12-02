@@ -1,32 +1,33 @@
 # nbt-toolchain
 
-Кросс-сборка под голову BMW NBT (QNX 6.5.0, x86) для проекта `nbt-next-carplay`.
-Репозиторий приватный: внутри QNX SDK и библиотеки с головы.
+Cross-build toolchain for the BMW NBT head unit (QNX 6.5.0, x86). Keep this repository private: it contains the QNX SDK and libraries taken from the head unit.
 
-## Состав
+## Content
 
-| Путь | Что это |
+| Path | What |
 |---|---|
-| `qcc.sh` | Компилятор: обёртка над `bin/qnx65-cc` (clang + lld с заголовками и библиотеками QNX 6.5) |
-| `sdk/` | QNX 6.5 SDK, урезанный: все заголовки, libc, libm, libusbdi, libsocket, libcpp-ne, стартовые файлы |
-| `ffmpeg/` | ffmpeg 6.1.2 для головы: заголовки, `libavcodec.a`, `libavutil.a` |
-| `wal/` | Библиотеки головы для окна и графики: `libwal_nvidia.so`, `libKD.so`, `libGLESv2_CM.so`, `libEGL.so` |
-| `hmi-stubs/` | Заглушки `libAppFramework.A.so` и `libCoreFramework.A.so` для линковки плагина |
+| `qcc.sh` | The compiler: a wrapper around `bin/qnx65-cc` (clang and lld with the QNX 6.5 headers, libraries and start-up files) |
+| `sdk/` | QNX 6.5 SDK cut down to what the builds need: all headers, libc, libm, libusbdi, libsocket, libcpp-ne, start-up files |
+| `ffmpeg/` | ffmpeg 6.1.2 built for the head unit: headers, `libavcodec.a`, `libavutil.a` |
+| `wal/` | Head unit libraries for windows and graphics: `libwal_nvidia.so`, `libKD.so`, `libGLESv2_CM.so`, `libEGL.so` |
+| `hmi-stubs/` | Link-time stubs of `libAppFramework.A.so` and `libCoreFramework.A.so` for HMI plugins |
 
-## Требования
+## Requirements
 
-Linux, `python3`, `clang`, `ld.lld`.
+Linux with `python3`, `clang` and `ld.lld`.
 
-## Использование
+## Use
 
-Положить рядом с `nbt-next-carplay` или задать путь в `NBT_TC`, затем собирать из того репозитория:
+Check this repository out next to the project that uses it, or point `NBT_TC` at it, and run that project's `build.sh`.
 
-```
-./build.sh daemon
-```
-
-Напрямую:
+Directly:
 
 ```
 ./qcc.sh -O2 -o hello hello.c
 ```
+
+The compiler targets i486 and a 4-byte aligned stack, as QNX 6.5 does. Add `-msse2` for SSE code.
+
+## Adding a library to the SDK
+
+The full SDK is not kept here. A library that a build needs and that is missing has to be copied from a full QNX 6.5 SDK into `sdk/qnx6/x86/lib` or `sdk/qnx6/x86/usr/lib`.
